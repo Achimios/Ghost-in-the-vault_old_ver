@@ -1,0 +1,8 @@
+{
+  "alwaysUpdateLinks": true,
+  "newFileLocation": "current",
+  "attachmentFolderPath": "./attachments",
+  "spellcheck": false,
+  "autoPairBrackets": false,
+  "showUnsupportedFiles": false
+}

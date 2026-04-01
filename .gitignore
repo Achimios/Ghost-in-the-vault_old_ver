@@ -1,0 +1,15 @@
+# ===== 环境与缓存 =====
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+
+# ===== 临时文件 =====
+*.tmp
+*.mp3
+audio_temp/
+
+# ===== OS 文件 =====
+Thumbs.db
+desktop.ini
+.DS_Store

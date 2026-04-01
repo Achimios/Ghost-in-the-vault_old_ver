@@ -1,0 +1,208 @@
+{
+  "main": {
+    "id": "db0c1cc79d41e5c5",
+    "type": "split",
+    "children": [
+      {
+        "id": "c1f5e6dae0cdb774",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "859c398184e57553",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "lol_Obsidian_OpenClaw笔记/1_Obsidian笔记.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "1_Obsidian笔记"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "bf320270d9cd9a4a",
+    "type": "split",
+    "children": [
+      {
+        "id": "d413388ef89bf36a",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "372edf95532ef72e",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "文件列表"
+            }
+          },
+          {
+            "id": "0c3ebb1559e36400",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "搜索"
+            }
+          },
+          {
+            "id": "8245045ead2fb766",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "书签"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "256ce7e9ec1fb0a5",
+    "type": "split",
+    "children": [
+      {
+        "id": "d61d0c7cb6c47e68",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "3373ae1f4936d0eb",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "反向链接"
+            }
+          },
+          {
+            "id": "51b8648097cc044d",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "出链"
+            }
+          },
+          {
+            "id": "8db716f61eefab9b",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "标签"
+            }
+          },
+          {
+            "id": "922b92e6d6538d49",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "添加笔记属性"
+            }
+          },
+          {
+            "id": "060c0c44aa4ffdbb",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "大纲"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:打开快速切换": false,
+      "graph:查看关系图谱": false,
+      "canvas:新建白板": false,
+      "daily-notes:打开/创建今天的日记": false,
+      "templates:插入模板": false,
+      "command-palette:打开命令面板": false,
+      "bases:新建数据库": false
+    }
+  },
+  "active": "859c398184e57553",
+  "lastOpenFiles": [
+    "lol_成为达芬奇/06_s域极点直觉与动态线性化_在混沌中锁定秩序.md",
+    "lol_1临时笔记/14_GitHub_上传与分支管理流程.md",
+    "lol_1临时笔记/Claude_Code_Obsidian工作流.md",
+    "lol_工作流笔记/05_学习新技能路线图.md",
+    "lol_工作流笔记/01_AI协作工作流_Token经济学.md",
+    "lol_成为达芬奇/01_学习方法论_反背诵主义.md",
+    "lol_1临时笔记/Claw与AI编程工作流指南.md",
+    "lol_1临时笔记",
+    "lol_工作流笔记/04_如何读懂别人的代码.md",
+    "lol_工作流笔记/03_Debug与测试顺序.md",
+    "lol_工作流笔记/02_项目架构方法论_结构先行.md",
+    "lol_工作流笔记",
+    "lol_Obsidian_OpenClaw笔记/2_知识图谱演示.html",
+    "lol_Obsidian_OpenClaw笔记/1_Obsidian笔记.md",
+    "lol_Obsidian_OpenClaw笔记",
+    "lol_成为达芬奇/05_算子与方程阅读术_工程师的符号解密手册.md",
+    "lol_成为达芬奇/04_数学直觉方法论_从线性代数到控制论.md",
+    "lol_成为达芬奇/03_工具速查_CG_CAD_游戏引擎全景.md",
+    "lol_成为达芬奇/02_创作能力分层_审美大于技法大于工具.md",
+    "lol_成为达芬奇",
+    "LORA_MLRS笔记/14_GitHub_上传与分支管理流程.md",
+    "lol_1临时笔记/临时问答.md"
+  ]
+}

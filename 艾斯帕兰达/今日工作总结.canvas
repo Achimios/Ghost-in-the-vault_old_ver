@@ -1,0 +1,18 @@
+{
+	"nodes":[
+		{"id":"title","type":"text","x":-150,"y":-200,"width":300,"height":70,"text":"# 2026-03-14 王国建设","color":"5"},
+		{"id":"a","type":"text","x":-500,"y":-50,"width":240,"height":130,"text":"## 艾斯帕兰达\n新王国从零创建\nAi_Wares  人格\nPardon 中断机制","color":"4"},
+		{"id":"b","type":"text","x":-100,"y":-50,"width":240,"height":130,"text":"## obsidian-skills\nkepano CEO 官方指南\n5 个 Skills 子文件夹\n丢进 vault/skills/","color":"3"},
+		{"id":"c","type":"text","x":300,"y":-50,"width":240,"height":130,"text":"## Obsidian CLI\nObsidian.com 找到\nSettings 启用\nPATH 配置完毕","color":"6"},
+		{"id":"d","type":"text","x":-200,"y":160,"width":240,"height":110,"text":"## upgradeo\n艾斯帕兰达 3 文件\nCLI 知识写入 vault\nPardon 机制订正","color":"1"},
+		{"id":"e","type":"text","x":200,"y":160,"width":240,"height":110,"text":"## Canvas CLI 测试\nobsidian create\n.canvas 文件成功\n✅ CLI 工作正常","color":"2"}
+	],
+	"edges":[
+		{"id":"e1","fromNode":"title","fromSide":"bottom","toNode":"a","toSide":"top"},
+		{"id":"e2","fromNode":"title","fromSide":"bottom","toNode":"b","toSide":"top"},
+		{"id":"e3","fromNode":"title","fromSide":"bottom","toNode":"c","toSide":"top"},
+		{"id":"e4","fromNode":"b","fromSide":"bottom","toNode":"d","toSide":"top"},
+		{"id":"e5","fromNode":"c","fromSide":"bottom","toNode":"e","toSide":"top"},
+		{"id":"e6","fromNode":"a","fromSide":"right","toNode":"d","toSide":"left"}
+	]
+}

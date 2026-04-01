@@ -1,0 +1,251 @@
+{
+  "main": {
+    "id": "0edb1f61debee46a",
+    "type": "split",
+    "children": [
+      {
+        "id": "6793d6dce7a98ce7",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "171df21f663de585",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "cli-anything研究报告.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "cli-anything研究报告"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "b91bc98b8d9f1f29",
+    "type": "split",
+    "children": [
+      {
+        "id": "a261ecf89b86ec3f",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "77ccdf7a5de835b9",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "文件列表"
+            }
+          },
+          {
+            "id": "4e3636366f4e3cfc",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "file:claude",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "搜索"
+            }
+          },
+          {
+            "id": "a62bd711817acc45",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "书签"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "8dcef79e46e2cf9f",
+    "type": "split",
+    "children": [
+      {
+        "id": "a94fa67c6de10236",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "2fc0667630e5a202",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "obsidian-skills-main/obsidian-skills研究报告.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "obsidian-skills研究报告 的反向链接列表"
+            }
+          },
+          {
+            "id": "e030b89701830a5f",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "obsidian-skills-main/obsidian-skills研究报告.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "obsidian-skills研究报告 的出链列表"
+            }
+          },
+          {
+            "id": "b732bca72db5c70e",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "标签"
+            }
+          },
+          {
+            "id": "c7e8da0430832183",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "添加笔记属性"
+            }
+          },
+          {
+            "id": "a3b201f18c55456c",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "obsidian-skills-main/obsidian-skills研究报告.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "obsidian-skills研究报告 的大纲"
+            }
+          },
+          {
+            "id": "ef5430d4627b7370",
+            "type": "leaf",
+            "state": {
+              "type": "claudian-view",
+              "state": {},
+              "icon": "bot",
+              "title": "Claudian"
+            }
+          }
+        ],
+        "currentTab": 5
+      }
+    ],
+    "direction": "horizontal",
+    "width": 354.5
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:打开快速切换": false,
+      "graph:查看关系图谱": false,
+      "canvas:新建白板": false,
+      "daily-notes:打开/创建今天的日记": false,
+      "templates:插入模板": false,
+      "command-palette:打开命令面板": false,
+      "bases:新建数据库": false,
+      "claudian:Open Claudian": false
+    }
+  },
+  "active": "171df21f663de585",
+  "lastOpenFiles": [
+    "Claude Code 安装和使用.md",
+    "第一王国的古风时代/Knowledge/Claude Code.md",
+    "第二王国的哈拉帕时代/knowledge/KiroVault/Claude-Code指南.md",
+    "艾斯帕兰达/skills/obsidian-cli/SKILL.md",
+    "艾斯帕兰达/skills/defuddle/SKILL.md",
+    "TheSecondKingdom/Wares_Begin/Obsidian_Basics.md",
+    "第一王国的古风时代/Knowledge/Obsidian工作流.md",
+    "第一王国的古风时代/Knowledge/Obsidian文件整理方法论.md",
+    "第一王国的古风时代/Knowledge/Obsidian_CLI与外部操作.md",
+    "cli-anything研究报告.md",
+    "艾斯帕兰达/skills/obsidian-bases/references/FUNCTIONS_REFERENCE.md",
+    "艾斯帕兰达/skills/json-canvas/references/EXAMPLES.md",
+    "艾斯帕兰达/skills/obsidian-markdown/references/PROPERTIES.md",
+    "艾斯帕兰达/skills/obsidian-markdown/references/EMBEDS.md",
+    "艾斯帕兰达/skills/obsidian-markdown/references/CALLOUTS.md",
+    "艾斯帕兰达/人类指导手册.md",
+    "艾斯帕兰达/Ai_Wares/_CommonRules.md",
+    "TheSecondKingdom/Bureau/ClaudeCode.md",
+    "backups/开始这个新世界.md",
+    "第一王国的古风时代/⚡ COMMAND CENTER.md",
+    "OpenClaw Ubuntu安装手册.md",
+    "OpenClaw 安装和使用.md",
+    "RuinForBuildingACivilization/Knowledge/AI工作流方法论.md",
+    "一些小技巧.md",
+    "WSL Ubuntu 安装和使用.md",
+    "RuinForBuildingACivilization/Knowledge/Prompt工程.md",
+    "未命名.canvas",
+    "self-improving-agent-3.0.4/hooks/openclaw/handler.ts",
+    "self-improving-agent-3.0.4/hooks/openclaw/handler.js",
+    "self-improving-agent-3.0.4/scripts/extract-skill.sh",
+    "self-improving-agent-3.0.4/hooks/openclaw",
+    "self-improving-agent-3.0.4/scripts/error-detector.sh",
+    "self-improving-agent-3.0.4/scripts/activator.sh",
+    "self-improving-agent-3.0.4/_meta.json",
+    "self-improving-agent-3.0.4/scripts",
+    "self-improving-agent-3.0.4/references",
+    "self-improving-agent-3.0.4/hooks",
+    "艾斯帕兰达/attachments/Pasted image 20260316002748.png",
+    "艾斯帕兰达/attachments/c664e9c73155793b3020d1b12a85b009.jpg",
+    "艾斯帕兰达/attachments/Pasted image 20260315235155.png",
+    "艾斯帕兰达/attachments/Pasted image 20260315235148.png",
+    "艾斯帕兰达/attachments/Pasted image 20260315232919.png",
+    "艾斯帕兰达/attachments/Pasted image 20260315225719.png",
+    "attatchments/Pasted image 20260314180034.png",
+    "attatchments/Pasted image 20260314175924.png",
+    "attatchments/Pasted image 20260314175808.png",
+    "attatchments/Pasted image 20260314175511.png",
+    "艾斯帕兰达/未命名.canvas",
+    "艾斯帕兰达/今日工作总结.canvas",
+    "CANVAS白板.canvas",
+    "第二王国的哈拉帕时代/未命名.canvas"
+  ]
+}

@@ -1,0 +1,228 @@
+{
+  "main": {
+    "id": "355e9f56e6f2512e",
+    "type": "split",
+    "children": [
+      {
+        "id": "fb06d1938799e17d",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "562d2d88ab31e976",
+            "type": "leaf",
+            "state": {
+              "type": "image",
+              "state": {
+                "file": "attachments/Pasted image 20260316002748.png"
+              },
+              "icon": "lucide-image",
+              "title": "Pasted image 20260316002748"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "843293deca66679c",
+    "type": "split",
+    "children": [
+      {
+        "id": "c177c5832a4c5e18",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "a96c1859120b9c0a",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "文件列表"
+            }
+          },
+          {
+            "id": "d1e6a9765abf70b4",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "tag:#人类指导手册",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "搜索"
+            }
+          },
+          {
+            "id": "9257b0f91130574b",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "书签"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "f8fc1d4045adb8b2",
+    "type": "split",
+    "children": [
+      {
+        "id": "f0a05d6c27b40f71",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "cec7ea37a310b399",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "_Pardon.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "_Pardon 的反向链接列表"
+            }
+          },
+          {
+            "id": "21d2f72031faae53",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "_Pardon.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "_Pardon 的出链列表"
+            }
+          },
+          {
+            "id": "c75a04eb94e03ba2",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "标签"
+            }
+          },
+          {
+            "id": "728affdc364acdb7",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "添加笔记属性"
+            }
+          },
+          {
+            "id": "6cd95007719a7b00",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "_Pardon.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "_Pardon 的大纲"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:打开快速切换": false,
+      "graph:查看关系图谱": false,
+      "canvas:新建白板": false,
+      "daily-notes:打开/创建今天的日记": false,
+      "templates:插入模板": false,
+      "command-palette:打开命令面板": false,
+      "bases:新建数据库": false
+    }
+  },
+  "active": "562d2d88ab31e976",
+  "lastOpenFiles": [
+    "attachments/Pasted image 20260315235155.png",
+    "attachments/Pasted image 20260315235148.png",
+    "attachments/Pasted image 20260315232919.png",
+    "AI从这里开始.md",
+    "skills/obsidian-cli/SKILL.md",
+    "_Pardon.md",
+    "Projects/01_LLM 模型全景评测 Gemeni视角重审.md",
+    "Projects/01_LLM 模型全景评测 Claude视角.md",
+    "Projects/LLM 模型全景评测 2026年3月.md",
+    "⚔圆桌会议.md",
+    "Projects/openclaw_model_replacement_guide.md",
+    "Projects/OpenClaw 安装和配置/07_接入Claude省钱方案.md",
+    "Projects/OpenClaw连接飞书等.md",
+    "attachments/Pasted image 20260316002748.png",
+    "attachments/c664e9c73155793b3020d1b12a85b009.jpg",
+    "Projects/OpenClaw 安装和配置/06_接入飞书_OpenClaw端.md",
+    "Projects/OpenClaw 安装和配置/04_接入飞书.md",
+    "attachments/Pasted image 20260315225719.png",
+    "attachments",
+    "Projects/OpenClaw 安装和配置/05_聊天频道选型规划.md",
+    "Projects/openclaw_config_deepseek.json",
+    "Projects/openclaw_config_original_bailian.json",
+    "⚔圆桌会议.md.tmp.30884.1773574409594",
+    "⚔圆桌会议.md.tmp.30884.1773573913082",
+    "Ai_Wares/Copilot.md",
+    "Ai_Wares/ClaudeCode.md",
+    "Ai_Wares/_CommonRules.md",
+    "Projects/OpenClaw 安装和配置/03_dashboard和gateway.md",
+    "Projects/OpenClaw 安装和配置/01_配置 openclaw.md",
+    "Projects/OpenClaw 安装和配置/02_nano编辑器操作.md",
+    "Projects/OpenClaw 安装和配置",
+    "Projects",
+    "今日工作总结.canvas",
+    "未命名.canvas",
+    "开始这个新世界.md",
+    "Ai_Wares/OpenClaw.md",
+    "AI 的入口",
+    "人类指导手册.md",
+    "backups/开始这个新世界.md",
+    "开始这个新世界 1.md",
+    "backups"
+  ]
+}

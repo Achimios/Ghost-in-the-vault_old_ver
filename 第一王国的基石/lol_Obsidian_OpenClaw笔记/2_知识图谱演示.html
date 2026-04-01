@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>知识图谱演示 — Obsidian Graph View</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #1e1e2e;
+    font-family: 'Segoe UI', sans-serif;
+    color: #cdd6f4;
+    overflow: hidden;
+    height: 100vh;
+  }
+  canvas { display: block; }
+  #info {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: rgba(30,30,46,0.9);
+    border: 1px solid #585b70;
+    border-radius: 12px;
+    padding: 20px;
+    max-width: 340px;
+    z-index: 10;
+  }
+  #info h2 { color: #cba6f7; margin-bottom: 8px; font-size: 18px; }
+  #info p { font-size: 13px; line-height: 1.6; color: #a6adc8; }
+  #info kbd {
+    background: #313244;
+    border: 1px solid #585b70;
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-size: 12px;
+    color: #f5c2e7;
+  }
+  #tooltip {
+    position: fixed;
+    display: none;
+    background: rgba(49,50,68,0.95);
+    border: 1px solid #cba6f7;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    pointer-events: none;
+    z-index: 20;
+    max-width: 260px;
+  }
+  #tooltip .title { color: #f5c2e7; font-weight: bold; margin-bottom: 4px; }
+  #tooltip .links { color: #a6adc8; font-size: 12px; }
+  #legend {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(30,30,46,0.9);
+    border: 1px solid #585b70;
+    border-radius: 12px;
+    padding: 16px;
+    z-index: 10;
+  }
+  #legend h3 { color: #cba6f7; font-size: 14px; margin-bottom: 8px; }
+  .legend-item { display: flex; align-items: center; gap: 8px; margin: 4px 0; font-size: 12px; }
+  .legend-dot { width: 12px; height: 12px; border-radius: 50%; }
+  #workflow {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: rgba(30,30,46,0.9);
+    border: 1px solid #585b70;
+    border-radius: 12px;
+    padding: 16px;
+    z-index: 10;
+    max-width: 340px;
+  }
+  #workflow h3 { color: #a6e3a1; font-size: 14px; margin-bottom: 8px; }
+  .flow-step {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; margin: 6px 0; color: #bac2de;
+  }
+  .flow-arrow { color: #585b70; }
+  .flow-active { color: #a6e3a1; font-weight: bold; }
+</style>
+</head>
+<body>
+<canvas id="graph"></canvas>
+
+<div id="info">
+  <h2>🕸️ Obsidian 知识图谱演示</h2>
+  <p>这就是你的笔记在 Obsidian Graph View 里的样子。<br>
+  每个 <strong style="color:#f5c2e7">节点</strong> = 一篇笔记<br>
+  每条 <strong style="color:#585b70">连线</strong> = 一个 [[双向链接]]<br><br>
+  <kbd>鼠标悬停</kbd> 查看笔记详情<br>
+  <kbd>拖拽</kbd> 移动节点<br>
+  节点越大 = 被引用越多 = 越核心</p>
+</div>
+
+<div id="tooltip">
+  <div class="title"></div>
+  <div class="links"></div>
+</div>
+
+<div id="legend">
+  <h3>分类图例</h3>
+  <div class="legend-item"><div class="legend-dot" style="background:#f5c2e7"></div> 方法论</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#89b4fa"></div> 嵌入式技术</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#a6e3a1"></div> AI 工作流</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#fab387"></div> 项目</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#cba6f7"></div> 导航 (MOC)</div>
+</div>
+
+<div id="workflow">
+  <h3>⚡ AI + Obsidian 飞轮</h3>
+  <div class="flow-step flow-active" id="s1">📥 Capture — 捕捉想法</div>
+  <div class="flow-step flow-arrow">↓</div>
+  <div class="flow-step" id="s2">🤔 Think — 深度思考, 写成笔记</div>
+  <div class="flow-step flow-arrow">↓</div>
+  <div class="flow-step" id="s3">📋 Plan — 写 PRD / 技术方案</div>
+  <div class="flow-step flow-arrow">↓</div>
+  <div class="flow-step" id="s4">⚡ Execute — Claude Code 执行</div>
+  <div class="flow-step flow-arrow">↓</div>
+  <div class="flow-step" id="s5">📖 Review — 复盘沉淀到 Obsidian</div>
+  <div class="flow-step flow-arrow">↓ 🔄</div>
+</div>
+
+<script>
+const canvas = document.getElementById('graph');
+const ctx = canvas.getContext('2d');
+const tooltip = document.getElementById('tooltip');
+
+let W, H;
+function resize() { W = canvas.width = innerWidth; H = canvas.height = innerHeight; }
+resize();
+addEventListener('resize', resize);
+
+// --- Knowledge graph data ---
+const categories = {
+  method: '#f5c2e7', tech: '#89b4fa', ai: '#a6e3a1', project: '#fab387', moc: '#cba6f7'
+};
+
+const nodes = [
+  // MOC (导航)
+  { id: 'nav-embed', label: '嵌入式导航', cat: 'moc', desc: 'MOC: 所有嵌入式知识入口' },
+  { id: 'nav-ai', label: 'AI工作流导航', cat: 'moc', desc: 'MOC: AI 工具链和方法论' },
+  // 方法论
+  { id: 'anti-memorize', label: '反背诵主义', cat: 'method', desc: '学习方法论: 理解优先, 拒绝死记' },
+  { id: 'aesthetic', label: '审美>技法>工具', cat: 'method', desc: '创作能力三层模型' },
+  { id: 'math-intuition', label: '数学直觉法', cat: 'method', desc: '微积分/控制论的直觉理解' },
+  { id: 'artist-vs-tech', label: '艺术家vs技术家', cat: 'method', desc: '大师艺术家 1/5 时间达到同等高度' },
+  { id: 'think-plan-do', label: 'Think→Plan→Do', cat: 'method', desc: '四步工作循环' },
+  // 嵌入式技术
+  { id: 'esp32', label: 'ESP32', cat: 'tech', desc: '双核 240MHz, WiFi+BLE' },
+  { id: 'esp8285', label: 'ESP8285', cat: 'tech', desc: 'ESP8266 封装 1MB Flash' },
+  { id: 'sx1280', label: 'SX1280 LoRa', cat: 'tech', desc: '2.4GHz LoRa 射频芯片' },
+  { id: 'pid', label: 'PID 控制', cat: 'tech', desc: '比例-积分-微分控制器' },
+  { id: 'crsf', label: 'CRSF 协议', cat: 'tech', desc: '遥控器↔飞控通信协议' },
+  { id: 'mavlink', label: 'MAVLink', cat: 'tech', desc: '无人机通信标准协议' },
+  { id: 'uart-dma', label: 'UART/DMA', cat: 'tech', desc: '串口通信和直接内存访问' },
+  { id: 'hal', label: 'HAL 抽象层', cat: 'tech', desc: '硬件抽象层设计模式' },
+  { id: 'platformio', label: 'PlatformIO', cat: 'tech', desc: '嵌入式构建系统' },
+  // AI 工作流
+  { id: 'claude-code', label: 'Claude Code', cat: 'ai', desc: '终端 AI 编程代理' },
+  { id: 'openclaw', label: 'OpenClaw', cat: 'ai', desc: '开源终端 AI Agent' },
+  { id: 'obsidian', label: 'Obsidian', cat: 'ai', desc: '本地 Markdown 知识库' },
+  { id: 'copilot', label: 'GitHub Copilot', cat: 'ai', desc: 'IDE AI 编码助手' },
+  { id: 'prompt-eng', label: 'Prompt 工程', cat: 'ai', desc: '给 AI 好的指令' },
+  { id: 'knowledge-compound', label: '知识复利', cat: 'ai', desc: '笔记越多→AI越懂你→产出越好' },
+  // 项目
+  { id: 'mlrs', label: 'mLRS', cat: 'project', desc: 'LoRa 遥控链路固件' },
+  { id: '5mode', label: '五模透传 V3', cat: 'project', desc: 'ESP32 TCP/UDP/BLE/SPP/USB' },
+  { id: 'betafpv', label: 'BetaFPV Target', cat: 'project', desc: 'BetaFPV Nano RX mLRS 适配' },
+  { id: 'magcal', label: '磁力计校准', cat: 'project', desc: 'Python 磁力计校准工具' },
+];
+
+const edges = [
+  // MOC connections
+  ['nav-embed', 'esp32'], ['nav-embed', 'esp8285'], ['nav-embed', 'sx1280'],
+  ['nav-embed', 'pid'], ['nav-embed', 'crsf'], ['nav-embed', 'mavlink'],
+  ['nav-embed', 'hal'], ['nav-embed', 'platformio'],
+  ['nav-ai', 'claude-code'], ['nav-ai', 'openclaw'], ['nav-ai', 'obsidian'],
+  ['nav-ai', 'copilot'], ['nav-ai', 'prompt-eng'],
+  // Method connections
+  ['anti-memorize', 'math-intuition'], ['anti-memorize', 'artist-vs-tech'],
+  ['aesthetic', 'artist-vs-tech'], ['think-plan-do', 'claude-code'],
+  ['think-plan-do', 'obsidian'], ['think-plan-do', 'prompt-eng'],
+  ['knowledge-compound', 'obsidian'], ['knowledge-compound', 'think-plan-do'],
+  // Tech connections
+  ['esp32', '5mode'], ['esp8285', 'betafpv'], ['sx1280', 'mlrs'],
+  ['sx1280', 'betafpv'], ['crsf', 'mlrs'], ['mavlink', 'mlrs'],
+  ['pid', 'math-intuition'], ['uart-dma', 'esp32'], ['uart-dma', 'esp8285'],
+  ['hal', 'mlrs'], ['hal', 'betafpv'], ['platformio', 'mlrs'],
+  ['platformio', '5mode'],
+  // AI connections
+  ['claude-code', 'openclaw'], ['claude-code', 'obsidian'],
+  ['obsidian', 'knowledge-compound'], ['copilot', 'prompt-eng'],
+  // Project connections
+  ['mlrs', 'betafpv'], ['5mode', 'esp32'],
+];
+
+// Physics simulation
+const REPULSION = 3000;
+const ATTRACTION = 0.005;
+const DAMPING = 0.92;
+const CENTER_PULL = 0.0003;
+
+// Count connections per node
+const connCount = {};
+nodes.forEach(n => connCount[n.id] = 0);
+edges.forEach(([a, b]) => { connCount[a]++; connCount[b]++; });
+
+// Initialize positions
+nodes.forEach(n => {
+  const angle = Math.random() * Math.PI * 2;
+  const r = 100 + Math.random() * 200;
+  n.x = W / 2 + Math.cos(angle) * r;
+  n.y = H / 2 + Math.sin(angle) * r;
+  n.vx = 0; n.vy = 0;
+  n.radius = 5 + connCount[n.id] * 2.5;
+  n.color = categories[n.cat];
+});
+
+let dragNode = null;
+let hoverNode = null;
+let mouseX = 0, mouseY = 0;
+
+canvas.addEventListener('mousemove', e => {
+  mouseX = e.clientX; mouseY = e.clientY;
+  if (dragNode) { dragNode.x = e.clientX; dragNode.y = e.clientY; dragNode.vx = 0; dragNode.vy = 0; return; }
+  hoverNode = null;
+  for (const n of nodes) {
+    const dx = e.clientX - n.x, dy = e.clientY - n.y;
+    if (dx*dx + dy*dy < (n.radius+8)*(n.radius+8)) { hoverNode = n; break; }
+  }
+  if (hoverNode) {
+    tooltip.style.display = 'block';
+    tooltip.style.left = (e.clientX + 16) + 'px';
+    tooltip.style.top = (e.clientY - 10) + 'px';
+    tooltip.querySelector('.title').textContent = hoverNode.label;
+    const linked = edges.filter(([a,b]) => a === hoverNode.id || b === hoverNode.id)
+      .map(([a,b]) => a === hoverNode.id ? b : a)
+      .map(id => nodes.find(n => n.id === id)?.label).filter(Boolean);
+    tooltip.querySelector('.links').textContent = '链接: ' + linked.join(', ');
+    canvas.style.cursor = 'pointer';
+  } else {
+    tooltip.style.display = 'none';
+    canvas.style.cursor = 'default';
+  }
+});
+canvas.addEventListener('mousedown', e => {
+  for (const n of nodes) {
+    const dx = e.clientX - n.x, dy = e.clientY - n.y;
+    if (dx*dx + dy*dy < (n.radius+8)*(n.radius+8)) { dragNode = n; break; }
+  }
+});
+canvas.addEventListener('mouseup', () => { dragNode = null; });
+
+// Workflow animation
+const steps = ['s1','s2','s3','s4','s5'];
+let stepIdx = 0;
+setInterval(() => {
+  steps.forEach(s => document.getElementById(s).classList.remove('flow-active'));
+  stepIdx = (stepIdx + 1) % steps.length;
+  document.getElementById(steps[stepIdx]).classList.add('flow-active');
+}, 2000);
+
+// Animation loop
+function tick() {
+  // Force-directed layout
+  for (let i = 0; i < nodes.length; i++) {
+    for (let j = i + 1; j < nodes.length; j++) {
+      const a = nodes[i], b = nodes[j];
+      let dx = b.x - a.x, dy = b.y - a.y;
+      let d = Math.sqrt(dx*dx + dy*dy) || 1;
+      let f = REPULSION / (d * d);
+      let fx = (dx / d) * f, fy = (dy / d) * f;
+      a.vx -= fx; a.vy -= fy;
+      b.vx += fx; b.vy += fy;
+    }
+  }
+  for (const [ai, bi] of edges) {
+    const a = nodes.find(n => n.id === ai);
+    const b = nodes.find(n => n.id === bi);
+    if (!a || !b) continue;
+    let dx = b.x - a.x, dy = b.y - a.y;
+    let d = Math.sqrt(dx*dx + dy*dy) || 1;
+    let f = (d - 120) * ATTRACTION;
+    let fx = (dx / d) * f, fy = (dy / d) * f;
+    a.vx += fx; a.vy += fy;
+    b.vx -= fx; b.vy -= fy;
+  }
+  // Center pull
+  for (const n of nodes) {
+    n.vx += (W/2 - n.x) * CENTER_PULL;
+    n.vy += (H/2 - n.y) * CENTER_PULL;
+  }
+  // Update positions
+  for (const n of nodes) {
+    if (n === dragNode) continue;
+    n.vx *= DAMPING; n.vy *= DAMPING;
+    n.x += n.vx; n.y += n.vy;
+    n.x = Math.max(40, Math.min(W-40, n.x));
+    n.y = Math.max(40, Math.min(H-40, n.y));
+  }
+
+  // Draw
+  ctx.fillStyle = '#1e1e2e';
+  ctx.fillRect(0, 0, W, H);
+
+  // Edges
+  for (const [ai, bi] of edges) {
+    const a = nodes.find(n => n.id === ai);
+    const b = nodes.find(n => n.id === bi);
+    if (!a || !b) continue;
+    const isHighlight = hoverNode && (hoverNode.id === ai || hoverNode.id === bi);
+    ctx.beginPath();
+    ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+    ctx.strokeStyle = isHighlight ? 'rgba(203,166,247,0.6)' : 'rgba(88,91,112,0.3)';
+    ctx.lineWidth = isHighlight ? 2 : 1;
+    ctx.stroke();
+  }
+
+  // Nodes
+  for (const n of nodes) {
+    const isHover = hoverNode === n;
+    const isLinked = hoverNode && edges.some(([a,b]) =>
+      (a === hoverNode.id && b === n.id) || (b === hoverNode.id && a === n.id));
+
+    // Glow
+    if (isHover) {
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.radius + 12, 0, Math.PI * 2);
+      ctx.fillStyle = n.color.replace(')', ',0.15)').replace('rgb', 'rgba');
+      ctx.fill();
+    }
+
+    // Node circle
+    ctx.beginPath();
+    ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
+    const alpha = (isHover || isLinked || !hoverNode) ? 1 : 0.25;
+    ctx.fillStyle = n.color + (alpha < 1 ? '40' : '');
+    if (alpha >= 1) ctx.fillStyle = n.color;
+    ctx.fill();
+
+    // Label
+    ctx.font = (isHover ? 'bold 14px' : '11px') + ' "Segoe UI", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = (isHover || isLinked || !hoverNode)
+      ? '#cdd6f4' : 'rgba(205,214,244,0.25)';
+    ctx.fillText(n.label, n.x, n.y + n.radius + 16);
+  }
+
+  requestAnimationFrame(tick);
+}
+tick();
+</script>
+</body>
+</html>
